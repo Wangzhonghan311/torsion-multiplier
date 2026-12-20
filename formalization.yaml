@@ -1,0 +1,64 @@
+version: v0.4
+project:
+  name: A counterexample to the torsion multiplier conjecture for abelian difference sets
+  description: >
+    A binary difference set with 13312053 elements in the direct product of four
+    cyclic groups of order 3 and one of order 249680 has every nonzero difference
+    exactly 8762364 times. The prime 79 divides the order of the difference set
+    and does not divide the group order. No finite-order unit of the rational
+    group algebra sends this set to its 79-fold dilation by multiplication.
+    This refutes Conjecture 7.1 of Feng, Kang, Kölsch, Schmidt and Xiang (v2).
+    The proof verifies the finite data and uses a recurrence in a cyclic quotient.
+  authors:
+  - Zhonghan Wang
+  responsible_maintainers:
+  - Zhonghan Wang
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05B10]
+sources:
+- title: A counterexample to the torsion multiplier conjecture for abelian difference sets
+  type: paper
+  authors: [Zhonghan Wang]
+  location: https://doi.org/10.5281/zenodo.25444340
+  relationship: formalizes
+  note: Version 1.0.0, the main theorem in Section 1 via the finite certificate in Section 6.
+  license: CC-BY-4.0
+- title: Counterexamples to the multiplier conjecture for abelian difference sets
+  type: paper
+  authors: [T. Feng, L. Kang, L. Kölsch, B. Schmidt, Q. Xiang]
+  location: https://arxiv.org/abs/2612.09665v2
+  relationship: background
+  note: Conjecture 7.1 in version 2 is the statement refuted here.
+related_formalizations:
+- id: https://github.com/Wangzhonghan311/torsion-multiplier/tree/8d66b1cef89fffb1d0d41b95a85c2bf1a3780282/lean
+  relationship: adapts
+  note: The same author's original Lean proof, ported to modules with a separate statement file and an existential theorem exposing the numerical parameters.
+status:
+  scope: The finite binary counterexample and the negation of Conjecture 7.1. The paper's character computation and the derivation of the data from a finite field are outside this formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+  - method: manual
+    tool_setup: Zhonghan Wang directed the research, set the verification criteria and checked the construction and proofs.
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Assisted with the construction, proofs, verification, Lean formalization, drafting and adaptation to the registry.
+  notes: The input constants are explicit Lean terms. Their required properties are proved in Lean. No external computation is assumed as an axiom.
+review:
+  status: self-assessed
+  notes: The author checked the construction and proofs. The original proof export was replayed in a fresh Lean kernel. The separate Challenge contains two statement placeholders.
+alignment:
+  namespace: TMC
+  statements:
+  - source: Section 1, the existence assertion with explicit group and parameters
+    lean: TMC.exists_counterexample
+    module: Solution
+    status: proved
+  - source: Section 1, the refutation of Conjecture 7.1
+    lean: TMC.refutation
+    module: Counterexample
+    status: proved
