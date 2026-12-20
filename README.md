@@ -1,6 +1,6 @@
 # A counterexample to the torsion multiplier conjecture
 
-**Zhonghan Wang** · 20 December 2026 · Preprint v1.0.0
+**Zhonghan Wang** · 20 December 2026 · Preprint v1.0.1
 
 The seven-page [paper](counterexample.pdf) proves that [Conjecture 7.1 in Feng, Kang, Kölsch, Schmidt and Xiang, v2](https://arxiv.org/abs/2612.09665v2) is false. Sections 1–4 give a proof independent of computation. Section 5 fixes a reproducible choice of the field generator. Section 6 describes the separate finite proof formalized in Lean.
 
@@ -81,7 +81,7 @@ The Lean theorem uses the explicit relative data and verifies its needed propert
 * `data/theorems.jsonl.gz` is the compressed Lean export. The unpacked SHA-256 is `a3860129cef1efc8717109e5ddccb510909760a8ad6c41386886b7167db9f833`. The export contains the required parts of [Lean](https://github.com/leanprover/lean4) and [Mathlib](https://github.com/leanprover-community/mathlib4).
 * `SHA256SUMS` covers the supplied sources, paper, and certificate data. `counterexample.tex` is self-contained and was compiled with pdfLaTeX (three passes).
 
-The construction uses the complemented Spence parameters and the relative difference set construction of Feng et al. The factor −1 + 2Z + 2Z³ on the component Z⁴ = −1 comes from [Gu, Lemma 2.2(ii)](https://doi.org/10.5281/zenodo.25230721). The eight-block switch and common translation direction let the binary lift preserve the unequal valuations. The paper states the precise scope of the result.
+The construction uses the complemented Spence parameters and the relative difference set construction of Feng et al. The factor −1 + 2Z + 2Z³ on the component Z⁴ = −1 comes from [Gu, Lemma 2.2(ii)](https://doi.org/10.5281/zenodo.25184584). The eight-block switch and common translation direction let the binary lift preserve the unequal valuations. The paper states the precise scope of the result.
 
 ## Author contribution and use of AI
 
