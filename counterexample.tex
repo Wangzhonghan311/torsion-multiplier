@@ -1,0 +1,539 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[margin=28mm,top=28mm,bottom=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\XeTeXgenerateactualtext\XeTeXgenerateactualtext=1\fi
+\raggedbottom
+\hypersetup{pdftitle={A counterexample to the torsion multiplier conjecture for abelian difference sets},pdfauthor={Zhonghan Wang},pdfsubject={Algebraic combinatorics}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\begin{document}
+\title[A counterexample to the torsion multiplier conjecture]{A counterexample to the torsion multiplier\\ conjecture for abelian difference sets}
+\author{Zhonghan Wang}
+\date{20 December 2026}
+\subjclass[2020]{05B10}
+\keywords{Abelian difference sets, torsion multipliers, group rings, character sums}
+\begin{abstract}
+Feng, Kang, K\"olsch, Schmidt and Xiang asked whether every prime
+dividing the order of an abelian difference set but not the group order
+acts by a finite-order unit of the rational group algebra. We disprove
+their conjecture with a $(20224080,13312053,8762364)$ difference set
+in $C_3^4\times C_{249680}$. At a character of order $48$, the quotient
+for the prime $79$ is $(-7+4\sqrt{-2})/9$, of quadratic trace $-14/9$.
+The construction switches eight hyperplane complements by a rational
+orthogonal transformation. A congruence modulo $3$ forces integrality,
+and preservation of the first two moments forces the entries to be binary.
+A common translation direction preserves the switch under the lift.
+\end{abstract}
+\maketitle
+
+\section{The conjecture and the counterexample}
+
+Write $C_m=\Z/m\Z$ additively and set $\zeta_m=\exp(2\pi i/m)$.
+For a finite abelian group $G$ of order $v$, identify a set $D\subset G$
+with $\sum_{x\in D}[x]$ in $\Z[G]$, where $[x][y]=[x+y]$. Write
+$D^{(a)}=\sum_{x\in D}[ax]$ and use $G$ also for the sum of its elements.
+A $(v,k,\lambda)$ difference set has size $k$ and satisfies
+\[
+ DD^{(-1)}=n[0]+\lambda G,\qquad n=k-\lambda>0.
+\]
+A prime $p$ coprime to $v$ is a \emph{torsion multiplier} if
+$D^{(p)}=UD$ for a unit $U$ of finite order in $\Q[G]$.
+The classical multiplier assertion requires $U$ to be a group element,
+so that multiplication by $p$ translates $D$. After constructing
+counterexamples to that assertion, Feng, Kang, K\"olsch, Schmidt and
+Xiang proposed the finite-order condition above
+whenever $p\mid n$ and $p\nmid v$ \cite[Conjecture~7.1]{FKKSX}.
+
+\begin{theorem}\label{thm:main}
+There is a difference set $D$ in $G=C_3^4\times C_{249680}$ with
+\[
+ (v,k,\lambda,n)=(20224080,13312053,8762364,4549689)
+\]
+for which $79$ is not a torsion multiplier. In particular, the torsion
+multiplier conjecture is false.
+\end{theorem}
+
+Here $n=3^6\cdot79^2$, $v\equiv1\pmod{79}$ and $\gcd(v,n)=81$.
+The example does not address the coprime case, where the torsion
+and classical multiplier assertions coincide \cite[Theorem~7.4]{FKKSX}.
+It also lies outside the hypothesis of the weaker conjecture in
+\cite[\S6]{Kolsch}, since the largest divisor of $n$ coprime to $v$
+is $6241<\lambda$.
+
+The difficulty is to change the arithmetic of a character value while
+keeping the coefficients of $D$ in $\{0,1\}$. McFarland's example,
+recalled in \cite[Remark~7.8]{FKKSX}, already violates the finite-order
+condition for a group ring element with coefficients $0,1,2$.
+On the other hand, the character factorization in
+\cite[Proposition~7.6 and Remark~7.7(b)]{FKKSX} forces finite order for the new
+difference sets of those authors.
+
+Our construction uses the parameters of the $\mathrm{Sp}^c$ construction in
+\cite[\S\S4--5]{FKKSX}, with $d=3$, $m=2$ and $P=79$. In that construction
+each nonprincipal vector character selects a single block. The
+corresponding character value contains an integer factor $27$.
+We replace this factor, at some characters, by
+$9(-1+2\sqrt{-2})$, preserving its absolute value. The quadratic
+factor occurs in Gu's construction for Lander's conjecture
+\cite[Lemma~2.2(ii)]{Gu}. Our step is to realize it on eight
+hyperplane complements and to give those blocks a common translation
+direction. This permits several blocks to contribute to one
+character without disturbing the relative difference set factor.
+
+Sections~2--4 prove Theorem~\ref{thm:main} using only character sums and elementary arithmetic.
+Section~5 specifies one instance for reproduction. Section~6 gives a
+separate finite proof for that instance, formalized in Lean~4.
+
+\section{A switch on eight blocks}
+
+Let $V=\F_3^4$, with coordinates starting at $0$. In $\F_3^2$ put
+\[
+ v_0=(1,1),\quad v_1=(-1,1),\quad v_2=(0,-1),\quad
+ v_3=(-1,0),\qquad v_{j+4}=-v_j\quad(0\le j<4).
+\]
+For $x=(x_0,x_1,x_2,x_3)\in V$ let $b_j(x)$ be the indicator of
+$x_0+v_j\cdot(x_1,x_2)\ne0$. Regard
+$b_x(Z)=\sum_{j=0}^7 b_j(x) Z^j$ as an element of $\Q[Z]/(Z^8-1)$.
+Define $b'_j(x)$ by
+\begin{equation}\label{eq:W}
+ W(Z)=\frac{1+Z+Z^3+2Z^4-Z^5-Z^7}{3},
+ \qquad \sum_{j=0}^7 b'_j(x)Z^j=W(Z)b_x(Z).
+\end{equation}
+
+\begin{lemma}\label{lem:switch}
+For every $x\in V$ all eight coefficients $b'_j(x)$ are in $\{0,1\}$.
+Each new block has size $54$. For every eighth root of unity $z$,
+\[
+ W(z)=
+ \begin{cases}
+  1 & (z^4=1),\\
+  (-1+2z+2z^3)/3 & (z^4=-1),
+ \end{cases}
+ \qquad |W(z)|=1 .
+\]
+\end{lemma}
+
+\begin{proof}
+The two parts of the operator are visible in the decomposition
+\[
+ W(Z)=\frac{1+Z^4}{2}+\frac{1-Z^4}{2}\cdot\frac{-1+2(Z+Z^3)}{3}.
+\]
+When $z^4=-1$, the sum $z+z^3$ is purely imaginary and its square
+is $-2$. This proves the evaluations and the modulus assertion.
+
+To prove integrality we show $3Wb_x=0$ in $\F_3[Z]/(Z^8-1)$.
+There $3W$ denotes the reduction of the numerator in \eqref{eq:W}, namely
+$(1-Z^4)(1+Z+Z^3)$. Multiplication by $1-Z^4$ replaces $b_x$
+by $1-Z^4$ times the polynomial of its four paired differences. For $0\le j<4$ we have
+\[
+ b_j(x)-b_{j+4}(x)\equiv
+ (x_0+v_j\cdot y)^2-(x_0-v_j\cdot y)^2=x_0(v_j\cdot y)
+ \quad\text{in }\F_3,\qquad y=(x_1,x_2).
+\]
+The four vectors were chosen so that in $\F_3[Z]/(Z^4+1)$,
+\[
+ \sum_{j=0}^3(v_j\cdot y)Z^j=(x_1+x_2Z)(1-Z-Z^3),
+ \qquad (1+Z+Z^3)(1-Z-Z^3)=0.
+\]
+Thus the product of $1+Z+Z^3$ with the paired differences is
+divisible by $1+Z^4$. The remaining factor $1-Z^4$ proves the required
+vanishing modulo $Z^8-1$. Hence each $b'_j(x)$ is an integer.
+
+Multiplication by $W$ preserves the sum of the coefficients since
+$W(1)=1$. It preserves the sum of their squares since
+$W(Z)W(Z^{-1})=1$ modulo $Z^8-1$, by evaluation at the eight roots.
+Consequently
+\[
+ \sum_{j=0}^7 b'_j(x)(b'_j(x)-1)=0 .
+\]
+Every term is a nonnegative integer, so each is zero. Finally,
+$\sum_{x\in V} b_x(Z)=54\sum_{j=0}^7 Z^j$, which multiplication by
+$W$ fixes.
+\end{proof}
+
+\section{The relative difference set and the lift}
+
+Set
+\[
+ p=79,\quad Q=p^2=6241,\quad h=Q+1=6242,\quad M=40h=249680 .
+\]
+We first specify a relative difference set in
+$K=C_3\times C_M$ with forbidden subgroup $N=C_3\times hC_M$
+of order $120$. This is the classical trace construction in
+\cite[Lemma~3.2]{FKKSX}. We give the details to fix the normalization.
+
+\begin{lemma}\label{lem:trace}
+Choose a generator $u$ of $\F_{Q^2}^*$ and let
+\[
+ R=\{(i\bmod 3,i\bmod M):0\le i<Q^2-1,\ u^i+u^{Qi}=1\}.
+\]
+Then $R$ has size $Q$, meets each coset of $N$ at most once and is
+fixed by multiplication by $p$. In $\Z[K]$,
+\begin{equation}\label{eq:R}
+ RR^{(-1)}=Q[0]+52(K-N).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The map $\pi(u^i)=(i\bmod3,i\bmod M)$ is onto since $3\nmid M$.
+The subgroup $\F_Q^*=\langle u^h\rangle$ maps onto $N$, since
+$3\nmid h$. The kernel has order $(Q^2-1)/(3M)=52$ and is contained
+in $\F_Q^*$ since it is generated by $u^{3M}=u^{120h}$. The trace $\Tr(z)=z+z^Q$ is a nonzero $\F_Q$-linear form.
+Its level set $\Tr(z)=1$ has $Q$ elements and meets each coset of
+$\F_Q^*$ at most once. This proves the size and coset assertions.
+Raising to the $p$th power preserves the trace-one condition.
+
+For $a\in\F_{Q^2}^*\setminus\F_Q^*$, the forms $\Tr(z)$ and $\Tr(az)$
+are independent. Indeed, a dependence would give
+$\Tr((a-c)z)=0$ for all $z$ and some $c\in\F_Q$, which is impossible.
+The two equations $\Tr(z)=\Tr(az)=1$ have a unique common solution.
+Every element outside $N$ has $52$ such preimages $a$, each giving
+one ordered difference of $R$. This gives \eqref{eq:R}.
+\end{proof}
+
+\subsection*{Block labels}
+There are $40$ vectors in $V$ whose first nonzero coordinate is $1$.
+Label them by $f_t$ for $t\in C_{40}$ as follows. Prescribe
+\[
+ f_{5j}=(1,v_j,0)\qquad (0\le j<8),
+\]
+and assign the remaining vectors in lexicographic order with
+$0<1<2$ to the remaining labels in increasing order. Write $w_t$
+for the coordinate vector at the first nonzero coordinate of $f_t$.
+Thus $f_t\cdot w_t=1$ and $w_{5j}=(1,0,0,0)$ for all $j$.
+
+The initial blocks are those of a complemented Spence difference set
+\cite{FKKSX,Spence}. Take the hyperplane $f_1\cdot x=0$ at label $1$
+and hyperplane complements elsewhere. Apply \eqref{eq:W} at the eight
+selected labels. Explicitly, the final blocks are
+\[
+ B_t=\begin{cases}
+  \{x:f_1\cdot x=0\} & t=1,\\
+  \{x:b'_j(x)=1\} & t=5j,\\
+  \{x:f_t\cdot x\ne0\} & \text{otherwise}.
+ \end{cases}
+\]
+All have size $54$ except $|B_1|=27$, so $\sum_t |B_t|=2133$.
+
+\subsection*{The subset}
+In $G=V\times C_M$ put
+\begin{equation}\label{eq:D}
+ D=\bigcup_{(\sigma,a)\in R}\ \bigcup_{t\in C_{40}}
+     (B_t+\sigma w_t)\times\{a+ht\}.
+\end{equation}
+If $a+ht=a'+ht'$, then $a-a'=h(t'-t)$, so
+$(\sigma-\sigma',a-a')\in N$. By Lemma~\ref{lem:trace} the two
+points of $R$ coincide. Since $h$ has order $40$ in $C_M$, also $t=t'$.
+Thus \eqref{eq:D} is a disjoint union of sets with
+$|D|=2133Q=13312053$.
+
+\begin{proposition}\label{prop:DS}
+The set \eqref{eq:D} satisfies
+$DD^{(-1)}=4549689[0]+8762364G$.
+\end{proposition}
+
+\begin{proof}
+Write $\omega=\zeta_3$, $\chi_y(x)=\omega^{y\cdot x}$ for $y\in V$,
+and let $\eta$ be a character of $C_M$. Define
+\[
+ z=\eta(5h),\qquad
+ \rho_t(\sigma,a)=\omega^{\sigma(y\cdot w_t)}\eta(a).
+\]
+Then $z^8=1$, each $\rho_t$ is a character of $K$, and
+\begin{equation}\label{eq:spectrum}
+ (\chi_y\otimes\eta)(D)
+ =\sum_{t\in C_{40}}\eta(ht)\chi_y(B_t)\rho_t(R).
+\end{equation}
+By \eqref{eq:R}, a nonprincipal character $\rho$ of $K$ satisfies
+$|\rho(R)|^2=Q$ when $\rho|_N$ is nonprincipal and
+$|\rho(R)|^2=Q-52\cdot120=1$ otherwise.
+
+Suppose $y\ne0$. There is a unique $t_0$ for which $y$ is a nonzero
+multiple of $f_{t_0}$. Before the switch, the vector character vanishes
+on all blocks except $t_0$, by summation over a hyperplane. Its value
+there is $27\eps_{t_0}$, where $\eps_1=1$ and $\eps_t=-1$ for $t\ne1$.
+On the eight selected labels the factor $\rho_t(R)$ is common, since
+all $w_{5j}$ agree. The weighted sum of their vector character values
+in \eqref{eq:spectrum} is therefore multiplied by $W(z)$ under the
+switch. In particular, if the original contribution of those labels
+was zero, it stays zero. We obtain
+\begin{equation}\label{eq:factor}
+ (\chi_y\otimes\eta)(D)
+ =27\eps_{t_0}\eta(ht_0)\rho_{t_0}(R)
+ \begin{cases}
+ W(z)&5\mid t_0,\\
+ 1&5\nmid t_0.
+ \end{cases}
+\end{equation}
+Since $y\cdot w_{t_0}\ne0$, the restriction of $\rho_{t_0}$ to $N$
+is nonprincipal. The squared absolute value in \eqref{eq:factor} is
+$27^2Q$ by Lemma~\ref{lem:switch}.
+
+Now let $y=0$ and $\eta\ne1$. In \eqref{eq:spectrum} the relative
+factor is again common. The remaining sum is
+\[
+ 54\sum_{t\in C_{40}}\eta(ht)-27\eta(h)
+ =\begin{cases}
+  -27\eta(h)&\eta(h)\ne1,\\
+  2133&\eta(h)=1.
+ \end{cases}
+\]
+The relative factor has squared absolute value $Q$ in the first case
+and $1$ in the second. Both products have squared absolute value
+$27^2Q=2133^2=4549689$.
+
+Finally, the principal character gives $k^2=n+v\lambda$ with
+$v=81M$ and $\lambda=k-n=8762364$. This proves the claimed group
+ring identity by character inversion.
+\end{proof}
+
+\section{An infinite-order character quotient}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Proposition~\ref{prop:DS} it remains to rule out a torsion unit.
+Choose
+\[
+ y=f_0=(1,1,1,0),\qquad \eta(c)=\zeta_{16}^{5c},\qquad
+ \chi=\chi_y\otimes\eta .
+\]
+Since $16\mid M$, $\eta$ is well-defined and has order $16$.
+The order of $\chi$ is $48$. As $25h\equiv2\pmod{16}$, we have
+$\eta(5h)=\zeta_8$. Put
+\[
+ s=\zeta_8+\zeta_8^3,\quad s^2=-2,\quad
+ \gamma=-1+2s,\qquad
+ \rho(\sigma,a)=\omega^\sigma\zeta_{16}^{5a}.
+\]
+Formula \eqref{eq:factor} at $t_0=0$ gives $X=\chi(D)=-9\gamma\rho(R)$.
+In particular $X\ne0$. The automorphism $\sigma_{79}$ of
+$\Q(\zeta_{48})$ raising $\zeta_{48}$ to its $79$th power satisfies
+\[
+ \sigma_{79}(\rho(R))=\sum_{r\in R}\rho(79r)
+ =\sum_{r\in R}\rho(r)=\rho(R),
+\]
+since multiplication by $79$ permutes $R$ by Lemma~\ref{lem:trace}.
+It sends $s$ to $-s$ since
+$79\equiv-1\pmod8$. Hence
+\begin{equation}\label{eq:quotient}
+ \frac{\chi(D^{(79)})}{\chi(D)}
+ =\frac{\sigma_{79}(X)}{X}
+ =\frac{-1-2s}{-1+2s}
+ =\frac{-7+4s}{9}.
+\end{equation}
+The trace of this element from $\Q(s)$ to $\Q$ is $-14/9$.
+An algebraic integer has integral trace, so \eqref{eq:quotient}
+cannot be a root of unity. If a unit $U\in\Q[G]$ of finite order
+satisfied $D^{(79)}=UD$, then $\chi(U)$ would be exactly this
+quotient and would have finite order. This is a contradiction.
+\end{proof}
+
+\subsection*{The two primes above 3}
+The switch realizes the ideal obstruction of
+\cite[Remark~7.7(d)]{FKKSX}. In $\Z[s]$, the ring of integers of
+$\Q(\sqrt{-2})$, we have
+\[
+ 3=(1+s)(1-s),\qquad \gamma=(1+s)^2.
+\]
+The factors of $3$ generate distinct primes of norm $3$.
+At primes of $\Q(\zeta_{48})$ above $(1+s)$ and $(1-s)$, normalize
+the valuations by giving $3$ value $1$. The factor $\rho(R)$ is
+a unit at all these primes, since its product with its complex
+conjugate is $79^2$. Thus $X$ has valuations $4$ and $2$,
+respectively. The automorphism $\sigma_{79}$ interchanges the two
+sets of primes. The unequal valuations preclude the
+factorization in \cite[Proposition~7.6]{FKKSX}, since its integer
+factor would contribute equally at both primes and the other two
+factors are units above $3$.
+
+\section{Reproducing the example}
+
+The proof works for every primitive $u$. To specify one set, take
+$u$ to be the residue of $T$ modulo $T^4-T-11$ over $\F_{79}$.
+Here is a short check of primitivity. Put
+$E=79^4-1=2^6\cdot3\cdot5\cdot13\cdot3121$. Reduction using
+$u^4=u+11$ gives $u^E=1$ and the following coefficient vectors
+in the ordered basis $1,u,u^2,u^3$.
+\[
+\begin{array}{c|ccccc}
+ r&2&3&5&13&3121\\ \hline
+ u^{E/r}&(78,0,0,0)&(55,0,0,0)&(33,37,48,28)&(65,0,0,0)&(60,40,26,64)
+\end{array}
+\]
+So the powers of $u$ exhaust the nonzero elements of the quotient
+ring, which is therefore a field.
+
+\subsection*{An independent point rule}
+The following two formulas give a second implementation of
+\eqref{eq:D}. First, write $A=u+u^Q$ and $B=u^{Q+1}$. Factoring
+$T^4-T-11$ into the quadratic $T^2-AT+B$ and its $79$th power
+conjugate gives $A^{79}=-A$, $B+B^{79}=A^2$,
+$A(B-B^{79})=-1$ and $BB^{79}=-11$. Hence $A^2$ solves
+$X^3+44X-1=0$ in $\F_{79}$. The only solution is $3$, since the
+other factor $X^2+3X+53$ has nonsquare discriminant $34$ modulo $79$.
+It follows that $B=41+13A$. For $0\le i<E$, retain $i$ modulo $3M$
+when $S_i=u^i+u^{Qi}=1$. These traces satisfy
+\[
+ S_0=2,\qquad S_1=A,\qquad
+ S_{i+2}=A S_{i+1}-(41+13A)S_i,\quad A^2=3.
+\]
+
+Second, at a vector $x$ the switch simply exchanges some of the
+positions $j,j+4$. If $(x_1,x_2)\ne(0,0)$, let $j_*$ be the unique
+index in $\{0,1,2,3\}$ for which $v_{j_*}\cdot(x_1,x_2)=0$.
+Exchange exactly the pairs whose indices have parity opposite to
+$j_*$. To see this, the four paired differences, when $x_0\ne0$,
+are the representatives in $\{-1,0,1\}$ of $x_0(v_j\cdot(x_1,x_2))$.
+Up to sign they are the four shifts of $(1,-1,0,-1)$ with the
+convention $Z^4=-1$. Multiplication by $W$ takes this vector to
+$(1,1,0,1)$ and commutes with the shifts. Pair sums are unchanged since $W=1$ modulo $Z^4-1$. If $x_0=0$ or $(x_1,x_2)=(0,0)$, each pair is
+already equal.
+
+\subsection*{A residue check}
+There is also a short check of the obstruction using only residues.
+Set $X=\chi(D)$ and $Y=\chi(D^{(79)})$. In the map
+$\Z[\zeta_{48}]\to\F_{241}$ sending $\zeta_{48}$ to $11$,
+the images are
+\[
+ X\longmapsto 52,\quad Y\longmapsto206,\quad
+ X^{48}\longmapsto87,\quad Y^{48}\longmapsto98.
+\]
+Here $11$ has order $48$ modulo $241$. Every root of unity in
+$\Q(\zeta_{48})$ has order dividing $48$. Indeed, if one has order $m$,
+then the field contains a primitive $\operatorname{lcm}(48,m)$th root.
+Euler's totient strictly increases at every proper multiple of $48$.
+Thus the unequal powers give another certificate of infinite order.
+
+The accompanying \texttt{verify.py} computes the relative and base
+difference counts and evaluates the quotient in the cyclotomic power
+basis. The independent \texttt{direct.cpp} generates the subset by
+a trace recurrence and a permutation of paired labels. It computes
+every group difference multiplicity by modular convolution and checks
+the residue certificate. The proof of Theorem~\ref{thm:main} does
+not depend on these computations.
+
+\section{A finite certificate in the group ring}
+
+The Lean proof starts from the $6241$ exponents of $R$ reduced
+modulo $3M$ and the point rule above. It verifies \eqref{eq:R}
+directly from this list. Thus the formal proof establishes the
+counterexample without assuming the field construction or the
+character calculation in Section~4.
+
+\subsection*{Differences}
+Put $E_s=\bigcup_t(B_t+s w_t)\times\{t\}\subset V\times C_{40}$
+for $s\in C_3$. The coefficient of $(x,t)$ in $E_s E_u^{(-1)}$
+depends only on $d=s-u$. Its value is
+\[
+ c_d(x,t)=
+ \begin{cases}
+  1404 & t\ne 0,\\
+  1053+27\,|\{i:f_i\cdot x=d\}| & t=0 .
+ \end{cases}
+\]
+For a short way to check this table, project to $C_{120}$ by
+$(x,t)\mapsto 40 (f_i\cdot x)+3t$ for each of the $40$ normals.
+Each projected product has coefficient $37908$ everywhere
+with an extra $729$ at $40d$. For fixed $t$, summing the projected counts at the
+images of $x$ counts each vector once for every normal on which it
+agrees with $x$. There are $40$ agreements for $x$ itself and $13$
+for every other vector. Subtracting $13$ times the total at $t$
+and dividing by $27$ recovers the coefficient at $(x,t)$.
+
+Write $r(d,a)$ for the coefficient of $(d,a)$ in $RR^{(-1)}$.
+Counting by the two differences shows that the multiplicity of
+$(x,c)$ for the list in \eqref{eq:D} is
+\[
+ \sum_{t\in C_{40}}\sum_{d\in C_3} c_d(x,t)\,r(d,c-ht).
+\]
+For $c=hu$ this equals $6241c_0(x,u)$ by \eqref{eq:R}. Otherwise
+it is $52\sum_{t,d}c_d(x,t)=52\cdot168507$. When $x\ne0$, exactly $13$ normals vanish on $x$, giving
+$c_0(x,0)=1404$. Since $6241\cdot1404=52\cdot168507=8762364$,
+every nonzero difference has the required multiplicity. At zero the
+multiplicity is $6241\cdot2133$, the length of the list, so the list
+has no repetitions.
+
+The cyclic products are checked by evaluating at $b=2^{26}$ modulo
+$b^m-1$ for a cycle of length $m$. All multiplicities are bounded by
+the number of ordered pairs, at most $6241^2<b-1$ for these checks.
+Thus the digits neither carry nor give the exceptional value $b^m-1$.
+
+\subsection*{A test for all possible orders}
+Let $Z$ denote the generator of $C_{48}$, and project the group
+algebra by
+\[
+ [x,c]\longmapsto Z^{16(x_0+x_1+x_2)+15c}.
+\]
+The image $F$ of $D$ has the following coefficients, in increasing
+degree from $0$ to $47$, read across rows.
+\[
+\begin{array}{rrrrrrrr}
+277161&277290&277413&277236&278262&277362&277287&277290\\
+277212&277092&277500&276966&277308&277290&278022&277272\\
+277548&277632&277413&277290&276804&277218&277296&277812\\
+277212&277290&277185&277614&277254&276948&278022&277290\\
+277161&276948&277044&277344&276804&277290&277287&276768\\
+277446&277488&277185&277290&277308&277632&277959&277308
+\end{array}
+\]
+In $\Q[Z]/(Z^{48}-1)$ put
+\[
+ e=(1-Z^{16})(1-Z^{24}),\qquad A=eF(Z),\quad B=eF(Z^{79}),
+ \quad L=-7+4(Z^6+Z^{18}).
+\]
+Direct multiplication gives $LA=9B$ and $LB=-14B-9A$.
+The coefficient of $Z$ in $A$ is $144$, so $A\ne0$.
+If $T$ were the image of a torsion multiplier unit, then $B=TA$.
+Consequently $(9T^2+14T+9)A=0$.
+
+Set $a_0=2$, $a_1=-14$ and $a_{j+2}=-14a_{j+1}-81a_j$.
+Since $T$ is a unit, induction gives
+\[
+ a_j A=9^j(T^j+T^{-j})A.
+\]
+Indeed the initial values agree and the right side satisfies the
+same recurrence by the quadratic relation on $A$. If $T^m=1$ for
+$m>0$, comparing the coefficient of $Z$ gives $a_m=2\cdot9^m$.
+This contradicts $a_m\equiv1\pmod3$ for every $m>0$.
+Only the nonzero rational coefficient $144$ has been cancelled.
+
+The accompanying Lean~4 sources prove \texttt{TMC.counterexample}
+and \texttt{TMC.refutation}. Their dependencies use only the standard
+axioms of propositional extensionality, classical choice and quotient
+soundness.
+
+\section*{Data and code}
+The explicit difference set, two verification programs and the Lean~4
+proof with a replayable certificate are available in
+\href{https://github.com/Wangzhonghan311/torsion-multiplier/releases/tag/v1.0.0}{\texttt{Wangzhonghan311/torsion-multiplier}, release 1.0.0}.
+
+\section*{Author contribution and use of AI}
+Zhonghan Wang led the research, set the research objectives and verification criteria, and checked the construction and all proofs. He takes responsibility for the manuscript. OpenAI Codex assisted with the construction and proofs, computational verification, Lean~4 formalization and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{FKKSX}
+T. Feng, L. Kang, L. K\"olsch, B. Schmidt and Q. Xiang,
+\emph{Counterexamples to the multiplier conjecture for abelian difference sets},
+\arx{2612.09665v2} (2026).
+\bibitem{Gu}
+Qiyuan (Alex) Gu, \emph{A counterexample to Lander's conjecture on abelian
+difference sets}, Zenodo preprint (2026),
+\href{https://doi.org/10.5281/zenodo.25230721}{doi:10.5281/zenodo.25230721}.
+\bibitem{Kolsch}
+L. K\"olsch, \emph{A new family of abelian difference sets disproving
+the multiplier conjecture}, \arx{2612.07668v2} (2026).
+\bibitem{Spence}
+E. Spence, \emph{A family of difference sets},
+J. Combin. Theory Ser. A \textbf{22} (1977), 103--106,
+\href{https://doi.org/10.1016/0097-3165(77)90068-1}{doi:10.1016/0097-3165(77)90068-1}.
+\end{thebibliography}
+\end{document}

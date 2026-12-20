@@ -1,0 +1,5 @@
+The Lean theorem export incorporates declarations from the following projects.
+Lean 4 (https://github.com/leanprover/lean4), Microsoft Corporation and Lean contributors, Apache-2.0.
+Mathlib (https://github.com/leanprover-community/mathlib4), the Mathlib contributors, Apache-2.0.
+The compiler version and dependency revisions are pinned under lean/.
+The export is a selection of transitive dependencies of the two named theorems.

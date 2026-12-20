@@ -1,0 +1,12 @@
+name = "torsion"
+version = "1.0.0"
+defaultTargets = ["Torsion"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "4ff82958b7858075a295783dd7afde928a214438"
+
+[[lean_lib]]
+name = "Torsion"
+roots = ["Histogram", "Pack", "PackAgg", "Gaps", "Stripe", "Input", "RelativeProduct", "ExampleData", "Embed", "Expansion", "Relative", "BasicTables", "Line", "LineTests", "Inversion", "BaseChecks", "Lift", "PhaseData", "Phase", "Recurrence", "SmallTables", "Obstruction", "Counterexample", "Audit"]
