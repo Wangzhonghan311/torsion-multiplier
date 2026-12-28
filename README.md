@@ -1,14 +1,41 @@
-# A counterexample to the torsion multiplier conjecture
+# Torsion multipliers at fixed difference set parameters: 34 inequivalent counterexamples in each of infinitely many groups
 
-**Zhonghan Wang** · 20 December 2026 · Preprint v1.0.1
+**Zhonghan Wang** · 28 December 2026 · Preprint v2.0.0
 
-The seven-page [paper](counterexample.pdf) proves that [Conjecture 7.1 in Feng, Kang, Kölsch, Schmidt and Xiang, v2](https://arxiv.org/abs/2612.09665v2) is false. Sections 1–4 give a proof independent of computation. Section 5 fixes a reproducible choice of the field generator. Section 6 describes the separate finite proof formalized in Lean.
+[Read the paper](counterexample.pdf) · [TeX source](counterexample.tex) · [Orbit representatives](family/representatives.txt) · [Original version](https://doi.org/10.5281/zenodo.25451295)
+
+For every integer m ≥ 2 with 3 ∤ m, let Q = 79² and h = (Qᵐ − 1)/(Q − 1). In the same group C₃⁴ × C_(40h), at least **34 inequivalent binary difference sets** fail the torsion multiplier condition at 79, while one satisfies it. All share the parameters (3240h, 2133 Q^(m−1), 1404 Q^(m−1)). Equivalence allows translation and group automorphisms.
+
+Each counterexample has character quotient (−7 + 4√(−2))/9, with nonintegral trace −14/9. This extends the original refutation of [Feng et al., Conjecture 7.1](https://arxiv.org/abs/2612.09665v2). The coprime case remains open here.
+
+## Reproduce the new classification
+
+From the extracted directory with Python 3.10+ and a C++17 compiler, run
+
+~~~sh
+python3 -IBS family/replay.py
+~~~
+
+Sections 7–9 give the trace lift, the obstruction and the inequivalence argument. The finite classification concerns unions of disjoint patches in PG(3,3) under PGL(4,3).
+
+| Number of patches | Candidates tested | Support orbits |
+|---:|---:|---:|
+| 1 | 4,680 | 1 |
+| 2 | 747 | 4 |
+| 3 | 429 | 17 |
+| 4 | 310 | 12 |
+
+The counts of support orbits are exact. Their sum is a lower bound on the number of inequivalent counterexamples for each parameter set. The empty support gives the positive example.
+
+`family/orbits.py` enumerates extensions and verifies invertible maps for profile matches. `family/check.cpp` independently reconstructs the geometry, separates the 35 representatives by incidence and counts 1,433,152,035 ordered base pairs. The replay includes five negative controls. These programs verify the finite ingredients. The proof for arbitrary m uses the trace argument in the paper.
+
+## Original finite witness (Sections 2–6)
 
 The group is the direct product of four copies of the additive group of order 3 and a cyclic group of order 249680. Its order is 20224080. The binary difference set has 13312053 points, every nonzero difference has multiplicity 8762364, and its order is 4549689. The prime is 79. It divides 4549689 but not 20224080. The group order and difference-set order have gcd 81.
 
 At the character of order 48 specified in Section 4 the quotient is (−7 + 4√−2)/9. Its quadratic trace is −14/9, which rules out every finite order. The unequal valuations above 3 are 4 and 2 when the valuation of 3 is normalized to 1. Nothing here resolves the coprime case of the classical multiplier problem.
 
-## Run the checks
+### Run the original checks
 
 Run commands from the extracted directory. No code fetches research data or calls an online verification service.
 
@@ -45,7 +72,7 @@ python3 -I -S controls.py
 
 The normalized order-765 set gives intersection numbers 32, 48, 64, 80 with frequencies 24, 720, 9, 12. The unit has order 5 and its coefficients multiplied by 9 are −1, 0, 1, 2. For the order-91 McFarland element the augmentation is 97 and the autocorrelation is 36[0] + 103G. At weights (13,7) of exact order 91, the constant power-basis coefficients of the two quotients are −28/36 for p = 2 and 18/36 for p = 3. There are 21 coefficients equal to 2. The program also exercises invalid inputs, the principal character and all character orders. The option `--data` regenerates `data/controls.json`.
 
-## Formal proof
+### Lean proof of the original witness only
 
 **Empty-kernel replay.** With Lean 4.37.0-rc2 installed, the following command checks a self-contained theorem export with the toolchain's `leanchecker --from-export`. It requires no installed Mathlib. It looks for the pinned toolchain in Elan's toolchains directory or on PATH.
 
@@ -76,16 +103,16 @@ The Lean theorem uses the explicit relative data and verifies its needed propert
 
 ## Data and provenance
 
-* `data/D.bin` is the complete set. Each cyclic coordinate c from 0 through 249679 occupies 11 bytes at offset 11c. Decode the little-endian unsigned integer. Bit 27x₀ + 9x₁ + 3x₂ + x₃ gives membership at (x₀,x₁,x₂,x₃,c). The seven unused high bits are zero. SHA-256 is `3eb30e1ef8c7a9241a7a343620d3bbeb340ea753e68a2e3b0590b18897f6cacd`.
+* `data/D.bin` is the complete original set for m = 2. Each cyclic coordinate c from 0 through 249679 occupies 11 bytes at offset 11c. Decode the little-endian unsigned integer. Bit 27x₀ + 9x₁ + 3x₂ + x₃ gives membership at (x₀,x₁,x₂,x₃,c). The seven unused high bits are zero. SHA-256 is `3eb30e1ef8c7a9241a7a343620d3bbeb340ea753e68a2e3b0590b18897f6cacd`.
 * `lean/R.txt` contains the 6241 sorted exponents modulo 749040. Each i denotes (i mod 3, i mod 249680). The generator `lean/gaps.py` reconstructs `Input.lean`. The source rebuild checks the exact text and recovers the relative set and all 120 translated blocks from the Lean definitions.
 * `data/theorems.jsonl.gz` is the compressed Lean export. The unpacked SHA-256 is `a3860129cef1efc8717109e5ddccb510909760a8ad6c41386886b7167db9f833`. The export contains the required parts of [Lean](https://github.com/leanprover/lean4) and [Mathlib](https://github.com/leanprover-community/mathlib4).
-* `SHA256SUMS` covers the supplied sources, paper, and certificate data. `counterexample.tex` is self-contained and was compiled with pdfLaTeX (three passes).
+* `SHA256SUMS` covers the supplied sources, paper, and certificate data. `counterexample.tex` is self-contained and was compiled with Tectonic (SOURCE_DATE_EPOCH=1798416000).
 
-The construction uses the complemented Spence parameters and the relative difference set construction of Feng et al. The factor −1 + 2Z + 2Z³ on the component Z⁴ = −1 comes from [Gu, Lemma 2.2(ii)](https://doi.org/10.5281/zenodo.25184584). The eight-block switch and common translation direction let the binary lift preserve the unequal valuations. The paper states the precise scope of the result.
+The construction uses the complemented Spence parameters and the relative difference set construction of Feng et al. The factor −1 + 2Z + 2Z³ on the component Z⁴ = −1 comes from [Gu, Lemma 2.2(ii)](https://doi.org/10.5281/zenodo.25230721). The eight-block switch and common translation direction let the binary lift preserve the unequal valuations. The paper states the precise scope of the result.
 
 ## Author contribution and use of AI
 
-Zhonghan Wang led the research, set the research objectives and verification criteria, and checked the construction and all proofs. He takes responsibility for the manuscript. OpenAI Codex assisted with the construction and proofs, computational verification, Lean 4 formalization and drafting.
+Zhonghan Wang led the research, set the objectives and verification criteria and takes responsibility for the manuscript. OpenAI Codex assisted with mathematical derivations, writing, coding, testing and the formalization of the original witness. In this revision it reconstructed the family and orbit argument from the earlier proof and the reported classification, and implemented new verification code.
 
 ## License
 

@@ -4,7 +4,7 @@
 \usepackage[hidelinks]{hyperref}
 \ifdefined\XeTeXgenerateactualtext\XeTeXgenerateactualtext=1\fi
 \raggedbottom
-\hypersetup{pdftitle={A counterexample to the torsion multiplier conjecture for abelian difference sets},pdfauthor={Zhonghan Wang},pdfsubject={Algebraic combinatorics}}
+\hypersetup{pdftitle={Torsion multipliers at fixed difference set parameters: 34 inequivalent counterexamples in each of infinitely many groups},pdfauthor={Zhonghan Wang},pdfsubject={Algebraic combinatorics}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -17,22 +17,24 @@
 \setlength{\emergencystretch}{1.5em}
 \allowdisplaybreaks[1]
 \begin{document}
-\title[A counterexample to the torsion multiplier conjecture]{A counterexample to the torsion multiplier\\ conjecture for abelian difference sets}
+\title[Torsion multipliers at fixed parameters]{Torsion multipliers at fixed difference set parameters:\\
+34 inequivalent counterexamples in each of infinitely many groups}
 \author{Zhonghan Wang}
-\date{20 December 2026}
-\subjclass[2020]{05B10}
-\keywords{Abelian difference sets, torsion multipliers, group rings, character sums}
+\date{28 December 2026, version 2.0.0}
+\subjclass[2020]{05B10, 51E20}
+\keywords{Abelian difference sets, torsion multipliers, projective geometry, character sums}
 \begin{abstract}
-Feng, Kang, K\"olsch, Schmidt and Xiang asked whether every prime
-dividing the order of an abelian difference set but not the group order
-acts by a finite-order unit of the rational group algebra. We disprove
-their conjecture with a $(20224080,13312053,8762364)$ difference set
-in $C_3^4\times C_{249680}$. At a character of order $48$, the quotient
-for the prime $79$ is $(-7+4\sqrt{-2})/9$, of quadratic trace $-14/9$.
-The construction switches eight hyperplane complements by a rational
-orthogonal transformation. A congruence modulo $3$ forces integrality,
-and preservation of the first two moments forces the entries to be binary.
-A common translation direction preserves the switch under the lift.
+For every integer $m\ge2$ not divisible by $3$, we construct at least
+$34$ inequivalent binary difference sets for which $79$ is not a torsion
+multiplier, and one for which it is. All $35$ sets have the same parameters
+and lie in the same abelian group of order
+$3240(6241^m-1)/6240$. A trace lift preserves an infinite-order
+character quotient from the original counterexample. The directions
+detecting failure form a projective invariant. A finite classification
+of the supports of disjoint eight-block switches gives exactly $1,4,17,12$
+orbits for one through four switches. These counts classify supports,
+not all difference sets with the given parameters. The original
+single witness has a separate Lean~4 proof.
 \end{abstract}
 \maketitle
 
@@ -54,6 +56,27 @@ counterexamples to that assertion, Feng, Kang, K\"olsch, Schmidt and
 Xiang proposed the finite-order condition above
 whenever $p\mid n$ and $p\nmid v$ \cite[Conjecture~7.1]{FKKSX}.
 
+We use equivalence under group automorphisms and translations.
+Write $Q=79^2$, $h_m=(Q^m-1)/(Q-1)$ and $G_m=C_3^4\times C_{40h_m}$.
+
+\begin{theorem}\label{family}
+For each $m\ge2$ with $3\nmid m$, the parameters
+\[
+ (v,k,\lambda,n)=(3240h_m,2133Q^{m-1},1404Q^{m-1},729Q^{m-1})
+\]
+occur in $G_m$ for at least $34$ inequivalent difference sets that
+fail the torsion multiplier condition for $79$, and for a difference
+set that satisfies it. In each negative example a character quotient
+equals $(-7+4\sqrt{-2})/9$.
+\end{theorem}
+
+The obstruction and its persistence are analytic. Only the orbit
+counts use a finite computation. Sections 2--6 retain the single
+example of the earlier version \cite{old}, including its independent
+formal certificate. Sections 7--9 prove Theorem~\ref{family}.
+In particular, no change to $v,k,\lambda$ or to the ambient group
+is needed to pass between the two behaviours.
+
 \begin{theorem}\label{thm:main}
 There is a difference set $D$ in $G=C_3^4\times C_{249680}$ with
 \[
@@ -64,11 +87,12 @@ multiplier conjecture is false.
 \end{theorem}
 
 Here $n=3^6\cdot79^2$, $v\equiv1\pmod{79}$ and $\gcd(v,n)=81$.
-The example does not address the coprime case, where the torsion
+Neither the original example nor the family addresses the coprime case, where the torsion
 and classical multiplier assertions coincide \cite[Theorem~7.4]{FKKSX}.
-It also lies outside the hypothesis of the weaker conjecture in
-\cite[\S6]{Kolsch}, since the largest divisor of $n$ coprime to $v$
-is $6241<\lambda$.
+For the entire family the largest divisor of $n$ coprime to $v$ is
+$Q^{m-1}<\lambda$, since $3\mid v$ and $79\nmid v$.
+Thus the hypothesis of the weaker conjecture in
+\cite[\S6, Conjecture~14]{Kolsch} does not hold.
 
 The difficulty is to change the arithmetic of a character value while
 keeping the coefficients of $D$ in $\{0,1\}$. McFarland's example,
@@ -169,7 +193,7 @@ Set
 \]
 We first specify a relative difference set in
 $K=C_3\times C_M$ with forbidden subgroup $N=C_3\times hC_M$
-of order $120$. This is the classical trace construction in
+of order $120$. We give a trace realization of the relative difference set in
 \cite[Lemma~3.2]{FKKSX}. We give the details to fix the normalization.
 
 \begin{lemma}\label{lem:trace}
@@ -511,13 +535,238 @@ and \texttt{TMC.refutation}. Their dependencies use only the standard
 axioms of propositional extensionality, classical choice and quotient
 soundness.
 
+\section{Lifting disjoint switches}
+
+\subsection*{Trace sets in arbitrary extension degree}
+In this section $m$ satisfies the hypotheses of Theorem~\ref{family}.
+Reuse $h=h_m$, $M=40h$, $K=C_3\times C_M$ and $N=C_3\times hC_M$.
+Since $Q\equiv1\pmod3$, we have $h\equiv m\pmod3$ and $3\nmid M$.
+Also $h\equiv1\pmod{79}$. The prime $79$ is eligible and
+$\gcd(v,n)=81$.
+
+Choose a generator $u$ of $\F_{Q^m}^*$ and let
+$\pi(u^i)=(i\bmod 3,i\bmod M)$. Let $R$ be the image of the
+trace-one elements for $\Tr=\Tr_{\F_{Q^m}/\F_Q}$.
+The argument of Lemma~\ref{lem:trace} now gives
+\begin{equation}\label{largeR}
+ |R|=Q^{m-1},\qquad 79R=R,\qquad
+ RR^{(-1)}=Q^{m-1}[0]+52Q^{m-2}(K-N).
+\end{equation}
+Indeed $\pi$ is onto by coprimality, its kernel has size
+$(Q-1)/120=52$, and $\pi^{-1}N=\langle u^h\rangle=\F_Q^*$.
+The trace is nonzero even if $79\mid m$: its polynomial has
+degree $Q^{m-1}<Q^m$ and leading coefficient one. The trace-one
+set thus has $Q^{m-1}$ elements, at most one per scalar coset.
+This proves both injectivity there and the coset property in $K$.
+The prime-field Frobenius preserves the level set.
+For $a\notin\F_Q^*$, $a\ne0$, the two forms $\Tr(x)$ and $\Tr(ax)$
+are independent, by surjectivity of multiplication by $a-c$ for
+each $c\in\F_Q$. They take the values $(1,1)$ together on
+$Q^{m-2}$ elements. Summing over the $52$ lifts of a quotient
+outside $N$ proves \eqref{largeR}. Consequently, for each nonprincipal
+character $\rho$,
+\[
+ |\rho(R)|^2=
+ \begin{cases}
+ Q^{m-1}&\rho|_N\ne1,\\
+ Q^{m-2}&\rho|_N=1.
+ \end{cases}
+\]
+
+\subsection*{Geometry of the blocks}
+Identify the $40$ normal directions with the points of
+$\mathcal P=\mathrm{PG}(V^*)=\mathrm{PG}(3,3)$.
+A patch is a plane minus a line and one further point off that line.
+Choose a vector $c$ representing this last point and a basis $a,b$
+of the vector space underlying the deleted line. The patch consists
+exactly of the eight directions represented by
+\[
+ c+v_{j,1}a+v_{j,2}b,\quad 0\le j<8,
+\]
+where $(v_{j,1},v_{j,2})=v_j$ from Section 2. Choose any $r$ pairwise
+disjoint patches, $0\le r\le4$, and denote their union by $S$.
+Number the patches $i=0,\ldots,r-1$. For patch $i$ put its ordered
+representatives at labels $t=i+5j$ in $C_{40}$. Give those labels
+one common translation vector $w$ with
+$c(w)=1$, $a(w)=b(w)=0$, possible by linear independence.
+Complete the unused labels with the remaining normal directions,
+one each, choosing representatives $f_t$ and $w_t$ with $f_t(w_t)=1$.
+
+Reserve label $4$, always outside the patches, for a hyperplane
+rather than its complement. In fact any one unused label may be
+reserved. Thus the old example uses label $1$, $m=2$, $r=1$.
+All other blocks start as hyperplane complements. Apply
+\eqref{eq:W} within each selected residue class modulo $5$, using
+$(c(x),a(x),b(x))$ as the first three coordinates. Lemma~\ref{lem:switch}
+applies after a change of basis. Use these blocks and \eqref{largeR}
+in \eqref{eq:D}. The same coset argument makes the union disjoint,
+so $D$ is binary and has $2133Q^{m-1}$ points.
+
+\begin{proposition}\label{lifted}
+Each such $D$ has the difference parameters of Theorem~\ref{family}.
+\end{proposition}
+\begin{proof}
+For $y\ne0$ let $t_0$ be the label of $[y]$. In the factorization
+\eqref{eq:spectrum} a whole patch has a common factor $\rho_t(R)$
+and its phase at $i+5j$ is $\eta(hi)z^j$, where $z=\eta(5h)$.
+Thus each patch sum is multiplied by $W(z)$, including any zero sum.
+Only the original direction $[y]$ contributes. With $\eps_t=1$
+at the reserved label and $-1$ elsewhere we obtain
+\begin{equation}\label{newfactor}
+ (\chi_y\otimes\eta)(D)=
+ 27\eps_{t_0}\eta(ht_0)\rho_{t_0}(R)
+ W(\eta(5h))^{\mathbf 1_{[y]\in S}} .
+\end{equation}
+Since $y(w_{t_0})\ne0$, the squared modulus is $729Q^{m-1}$.
+For $y=0$ and $\eta\ne1$, the block sum has modulus $27$ if
+$\eta(h)\ne1$ and $2133$ otherwise. The squared relative factors
+are respectively $Q^{m-1}$ and $Q^{m-2}$. Both products give the
+same squared modulus because $2133^2=729Q$. Finally
+$2133^2Q^{2m-2}-729Q^{m-1}=3240h\cdot1404Q^{m-1}$.
+Character inversion finishes the proof.
+\end{proof}
+
+\section{Recovering the support from the difference set}
+
+For a character $\chi$ write $J_D(\chi)=\chi(D^{(79)})/\chi(D)$.
+All denominators are nonzero by the difference equation.
+The element $D$ is a unit over $\Q$ because multiplication by $D$
+is a rational linear map diagonalizable over $\mathbb C$ with nonzero
+eigenvalues. Thus $79$ is a torsion multiplier precisely when all
+$J_D(\chi)$ are roots of unity: the unit $D^{(79)}D^{-1}$ then has
+order dividing the least common multiple of their orders.
+
+\begin{proposition}\label{recover}
+The intrinsic set of directions
+\[
+ \left\{[y]\in\mathcal P:\text{ for some }\eta,\
+ J_D(\chi_y\otimes\eta)\text{ is not a root of unity}\right\}
+\]
+is exactly $S$. Equivalent difference sets give projectively
+equivalent supports.
+\end{proposition}
+\begin{proof}
+The relative factor cancels in every quotient by $79R=R$.
+For $y=0$ only roots of unity occur by the two block sums above
+(the principal quotient is $1$). For $y\ne0$, \eqref{newfactor}
+gives, with $z=\eta(5h)$,
+\[
+ J_D(\chi_y\otimes\eta)=\eta(78ht_0)
+ \left(\frac{W(z^{79})}{W(z)}\right)^{\mathbf 1_{[y]\in S}}.
+\]
+This is independent of the choice of nonzero scalar multiple of $y$.
+Take $\eta(d)=\zeta_M^d$. Then $z=\zeta_8$, and the ratio of switch
+factors is $(-7+4\sqrt{-2})/9$ by Section 4, with
+$\sqrt{-2}=\zeta_8+\zeta_8^3$. Its quadratic trace is $-14/9$.
+Multiplication by a root of unity cannot give a root of unity.
+For every nonempty support the direction at label zero recovers the
+exact same quotient without any phase. This choice of $\eta$ works
+also when $h$ is odd and there is no character of order $16$ on $C_M$.
+
+A translation by $g$ multiplies $J_D(\chi)$ by $\chi(78g)$.
+As $3\nmid M$, the two direct factors of $G_m$ are characteristic,
+being its $3$-part and its prime-to-$3$ part. An automorphism acts
+linearly on the dual of $V$ and permutes the cyclic characters.
+Quantifying over all $\eta$ therefore gives the asserted projective
+invariance.
+\end{proof}
+
+In particular the empty support gives a positive example for $79$,
+the only prime dividing $n$ but not $v$. No assertion of a classical
+multiplier for this example is needed.
+
+\section{A finite classification in the dual space}
+
+\begin{proposition}\label{orbits}
+Under $\mathrm{PGL}(4,3)$, unions of $r$ disjoint patches have the
+following orbit counts. Extensions are counted before identifying
+equal unions or equivalent supports.
+\[
+\begin{array}{c|r|r|r}
+r&\text{extensions tested}&\text{distinct profiles}&
+\text{transports certified}\\ \hline
+1&4680&1&\text{transitivity}\\
+2&747&4&743\\
+3&429&17&412\\
+4&310&12&298
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}[Computer-assisted proof]
+Normalize points to first nonzero entry $1$ and index in lexicographic
+order, using $0<1<2$. There are $40$ planes, $130$ lines and
+$40\cdot13\cdot9=4680$ patches. Each patch spans its plane and
+the five omitted points contain a unique line. Bases adapted to a
+hole and a horizon line extend to bases of the ambient space, proving
+transitivity on one patch.
+
+For each point $p$ record the triple
+\[
+ \left(1_S(p),\ \{\!\{|L\cap S|:p\in L\}\!\},\
+                  \{\!\{|H\cap S|:p\in H\}\!\}\right),
+\]
+where $L$ ranges over lines, $H$ over planes and braces denote
+multisets. The profile is the multiset of these forty triples.
+Different profiles imply inequivalence. Equality alone is never
+used to identify two orbits.
+
+Starting with one patch, perform the following at each subsequent size.
+\begin{enumerate}
+\item Extend each retained union by every patch disjoint from it.
+Group the results by profile and retain the first union of each group.
+\item For each other result in a group, exhibit an invertible linear map
+taking its support to the retained one. Choose a basis of source points,
+try images of the same point triples, and allow both signs after fixing
+the first sign by a common scalar. Prune a partial assignment only
+if independence fails or some point of its span has a mismatched
+triple. Check the resulting map on all $81$ vectors for linearity and
+bijectivity and compare the two supports exactly. Abort if no map
+is certified.
+\end{enumerate}
+This exhausts the unions by induction: remove one patch, transport the
+remaining union to a retained representative, then the removed patch
+is carried to one of the tested extensions. No decomposition of a
+support has to be unique. The table gives the complete counters of
+\texttt{family/orbits.py}. The accompanying \texttt{representatives.txt}
+lists one row per retained union, one hexadecimal mask per patch,
+with point zero at the least significant bit. A separate C++ program
+constructs lines by intersecting planes and checks the profiles
+and disjointness of these representatives.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{family}]
+Use one construction per orbit in Proposition~\ref{orbits}.
+Proposition~\ref{recover} separates the resulting difference sets and
+distinguishes them from the empty-support example. Proposition~\ref{lifted}
+gives their common parameters. There can be at most four switches
+since a hyperplane label must be left unused by the switches.
+The classification concerns only the unions $S$. It does not classify
+the choices of labels, frames or all difference sets of these parameters.
+\end{proof}
+
+As an additional check, take the first two normalized points of each
+deleted line as $a,b$, the normalized hole as $c$, and fill unused labels
+in lexicographic order, reserving $4$. For each of the $35$ constructions
+\texttt{family/check.cpp} enumerates all $9\cdot2133^2$ ordered base
+pairs over the nine shifts $(s,u)$ of Section 6. It tests the full
+table $c_{s-u}$ there with the chosen representatives $f_i$. This
+finite test does not replace the trace argument for general $m$.
+
 \section*{Data and code}
-The explicit difference set, two verification programs and the Lean~4
-proof with a replayable certificate are available in
-\href{https://github.com/Wangzhonghan311/torsion-multiplier/releases/tag/v1.0.1}{\texttt{Wangzhonghan311/torsion-multiplier}, release 1.0.1}.
+The \href{https://github.com/Wangzhonghan311/torsion-multiplier}{project repository}
+contains the original finite witness, its Lean export, and the new
+orbit representatives and checkers. The formal theorems concern
+Theorem~\ref{thm:main} only. The new family and classification have
+a mathematical argument and separate computational checks.
 
 \section*{Author contribution and use of AI}
-Zhonghan Wang led the research, set the research objectives and verification criteria, and checked the construction and all proofs. He takes responsibility for the manuscript. OpenAI Codex assisted with the construction and proofs, computational verification, Lean~4 formalization and drafting.
+Zhonghan Wang led the research, set the objectives and verification
+criteria and takes responsibility for the manuscript. OpenAI Codex
+assisted with mathematical derivations, writing, coding, testing
+and the formalization of the original witness. In this revision it
+reconstructed the family and orbit argument from the earlier proof
+and the reported classification, and implemented new verification code.
 
 \begin{thebibliography}{9}
 \bibitem{FKKSX}
@@ -527,7 +776,7 @@ T. Feng, L. Kang, L. K\"olsch, B. Schmidt and Q. Xiang,
 \bibitem{Gu}
 Qiyuan (Alex) Gu, \emph{A counterexample to Lander's conjecture on abelian
 difference sets}, Zenodo preprint (2026),
-\href{https://doi.org/10.5281/zenodo.25184584}{doi:10.5281/zenodo.25184584}.
+\href{https://doi.org/10.5281/zenodo.25230721}{doi:10.5281/zenodo.25230721}.
 \bibitem{Kolsch}
 L. K\"olsch, \emph{A new family of abelian difference sets disproving
 the multiplier conjecture}, \arx{2612.07668v2} (2026).
@@ -535,5 +784,9 @@ the multiplier conjecture}, \arx{2612.07668v2} (2026).
 E. Spence, \emph{A family of difference sets},
 J. Combin. Theory Ser. A \textbf{22} (1977), 103--106,
 \href{https://doi.org/10.1016/0097-3165(77)90068-1}{doi:10.1016/0097-3165(77)90068-1}.
+\bibitem{old}
+Z. Wang, \emph{A counterexample to the torsion multiplier conjecture
+for abelian difference sets}, version 1.0.1 (2026),
+\href{https://doi.org/10.5281/zenodo.25451295}{doi:10.5281/zenodo.25451295}.
 \end{thebibliography}
 \end{document}
